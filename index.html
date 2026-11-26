@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE DIAMOND BOUTIQUE | دايموند بوتيك</title>
+
+<style>
+:root{
+--bg:#f7f0ed;
+--brown:#4a3028;
+--pink:#e7b8cb;
+--gold:#c1a16a;
+--white:#fff;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--brown);
+font-family:Tahoma,Arial,sans-serif
+}
+header{
+background:#3c2924;color:white;text-align:center;padding:30px 15px
+}
+header h1{
+font-family:Georgia,serif;letter-spacing:3px;font-size:29px
+}
+header p{color:#e7b8cb}
+nav{
+display:flex;justify-content:center;gap:20px;flex-wrap:wrap;
+background:white;padding:15px;position:sticky;top:0;z-index:10
+}
+nav a{color:var(--brown);text-decoration:none;font-weight:bold}
+.hero{
+margin:25px auto;max-width:1100px;text-align:center;
+padding:40px 20px;background:#e8c4d2;border-radius:20px
+}
+.hero h2{font-family:Georgia,serif;font-size:30px}
+.hero p{line-height:2}
+.hero button{background:var(--brown);color:white;padding:14px 25px}
+.controls{
+max-width:1100px;margin:20px auto;padding:0 15px;
+display:flex;gap:10px;flex-wrap:wrap
+}
+input,select,textarea{
+padding:13px;border:1px solid #dfc9c1;border-radius:10px;
+font-size:15px;font-family:inherit;background:white
+}
+#search{flex:1;min-width:180px}
+.products{
+max-width:1400px;margin:auto;padding:15px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px
+}
+.product{
+background:white;border-radius:20px;overflow:hidden;
+box-shadow:0 5px 20px #0001
+}
+.product .post{
+width:100%;min-height:380px;padding:8px;
+background:#f6efec;overflow:hidden
+}
+.product .info{padding:18px}
+.category{
+display:inline-block;background:#e8c4d2;border-radius:20px;
+padding:7px 12px;font-size:13px
+}
+.product h3{line-height:1.8}
+.price{font-size:21px;color:#98744e;font-weight:bold}
+button{
+border:0;border-radius:12px;padding:12px;cursor:pointer;font-family:inherit
+}
+.add{background:var(--brown);color:white;width:100%}
+.ar-btn{
+background:var(--gold);color:white;width:100%;margin-top:10px
+}
+.open-post{
+display:block;margin-top:10px;text-align:center;
+color:var(--brown);padding:12px;border:1px solid var(--pink);
+border-radius:12px;text-decoration:none
+}
+.section{max-width:1000px;margin:25px auto;padding:20px}
+.panel{background:white;padding:22px;border-radius:18px}
+.cart-item{
+display:flex;justify-content:space-between;gap:10px;
+align-items:center;flex-wrap:wrap;border-bottom:1px solid #eee;padding:12px
+}
+.cart-item button{background:#f5e5e2;color:#963b2f}
+.total{font-size:22px;font-weight:bold;margin:20px 0}
+.checkout{width:100%;background:var(--brown);color:white}
+form{display:grid;gap:12px}
+form input,form textarea{width:100%}
+form textarea{min-height:90px}
+footer{
+background:#3c2924;color:white;text-align:center;padding:30px;line-height:2.3
+}
+footer a{color:#e7b8cb}
+#arModal{
+display:none;position:fixed;inset:0;z-index:1000;background:#111;color:white
+}
+#arModal.active{display:block}
+#camera{
+position:absolute;width:100%;height:100%;object-fit:cover
+}
+.ar-top{
+position:absolute;top:15px;right:15px;left:15px;
+display:flex;justify-content:space-between;z-index:3
+}
+.ar-top button,.ar-controls button{background:white;color:#4a3028}
+#arProduct{
+position:absolute;width:240px;height:240px;
+left:50%;top:50%;transform:translate(-50%,-50%);
+object-fit:contain;touch-action:none;user-select:none;
+cursor:move;z-index:2
+}
+.ar-hint{
+position:absolute;top:75px;right:10px;left:10px;
+text-align:center;background:#0009;padding:12px;border-radius:12px
+}
+.ar-controls{
+position:absolute;bottom:25px;left:10px;right:10px;
+display:flex;justify-content:center;gap:10px;flex-wrap:wrap;z-index:3
+}
+#cameraError{
+display:none;position:absolute;top:35%;left:15px;right:15px;
+background:#000b;padding:20px;text-align:center;line-height:2
+}
+@media(max-width:600px){
+header h1{font-size:23px}
+nav{gap:13px;font-size:14px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product .post{min-height:330px}
+.product .info{padding:10px}
+.product h3{font-size:15px}
+.product button{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>THE DIAMOND BOUTIQUE</h1>
+<p>دايموند بوتيك | Timeless Style</p>
+</header>
+
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#products">المجموعة</a>
+<a href="#cart">🛒 السلة</a>
+<a href="#delivery">الطلب</a>
+<a href="#contact">التواصل</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>THE DIAMOND COLLECTION</h2>
+<p>
+اكتشفي عالم دايموند بوتيك، حيث التفاصيل تصنع الأناقة.
+<br>
+تصفحي المجموعة واختاري حقيبتك المفضلة.
+</p>
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+اكتشفي المجموعة
+</button>
+</section>
+
+<div class="controls">
+<input id="search" type="search" placeholder="ابحثي عن حقيبة">
+<select id="category">
+<option value="الكل">جميع المنتجات</option>
+<option value="مجموعة دايموند">مجموعة دايموند</option>
+</select>
+</div>
+
+<h2 id="products" style="text-align:center">THE COLLECTION ✧</h2>
+
+<div class="products" id="productList"></div>
+
+<section class="section" id="cart">
+<div class="panel">
+<h2>🛒 سلة التسوق</h2>
+<div id="cartItems">السلة فارغة حاليًا</div>
+<div class="total" id="total">الإجمالي: 0 ريال</div>
+<p>رسوم التوصيل: 15 ريال، والتوصيل مجاني للطلبات بقيمة 300 ريال فأكثر.</p>
+</div>
+</section>
+
+<section class="section" id="delivery">
+<div class="panel">
+<h2>بيانات الطلب</h2>
+<form id="orderForm">
+<input id="customerName" required placeholder="الاسم الكامل">
+<input id="customerPhone" required type="tel" placeholder="رقم الجوال">
+<input id="customerAddress" required placeholder="المدينة والحي والعنوان">
+<textarea id="customerNotes" placeholder="ملاحظات إضافية"></textarea>
+<button class="checkout" type="submit">إرسال الطلب مباشرة إلى واتساب</button>
+</form>
+</div>
+</section>
+
+<footer id="contact">
+<h2>THE DIAMOND BOUTIQUE</h2>
+<p>Timeless style. Beautiful details.</p>
+<p>رقم التواصل: 0508271483</p>
+<p>
+<a href="https://wa.me/966508271483" target="_blank">
+اضغطي هنا للتواصل المباشر عبر واتساب
+</a>
+</p>
+<p>
+<a href="mailto:YOUR_EMAIL_HERE">البريد الإلكتروني</a>
+</p>
+<p>
+<a href="https://www.instagram.com/tdb_sa/" target="_blank">
+Instagram @tdb_sa
+</a>
+</p>
+</footer>
+
+<div id="arModal">
+<video id="camera" autoplay playsinline muted></video>
+
+<div class="ar-top">
+<strong>تجربة الحقيبة بالكاميرا</strong>
+<button id="closeButton">✕ إغلاق</button>
+</div>
+
+<div class="ar-hint" id="arHint">
+حركي المعاينة الافتراضية وضعيها في المكان المناسب.
+</div>
+
+<div id="cameraError">
+تعذر تشغيل الكاميرا. تأكدي من السماح باستخدام الكاميرا
+وفتح الموقع عبر HTTPS.
+</div>
+
+<img id="arProduct" alt="معاينة افتراضية">
+
+<div class="ar-controls">
+<button id="zoomIn">＋ تكبير</button>
+<button id="zoomOut">－ تصغير</button>
+<button id="resetButton">إعادة ضبط</button>
+</div>
+</div>
+
+<script>
+
+/* المنشورات الأصلية التي أرسلتها */
+
+const posts=[
+"https://www.instagram.com/p/DVXeUUiAm9V/",
+"https://www.instagram.com/p/DVMWYWVAtsN/",
+"https://www.instagram.com/p/DVEifAPAi-9/",
+"https://www.instagram.com/p/DU6DFZpjDA_/",
+"https://www.instagram.com/p/DUIr6pyjMW7/",
+"https://www.instagram.com/p/DUG1gqlDAB_/",
+"https://www.instagram.com/p/DTilig9DCVP/",
+"https://www.instagram.com/p/DS0afozDHza/",
+"https://www.instagram.com/p/DSnl391DLN0/",
+"https://www.instagram.com/p/DSfTc2ODEFa/",
+"https://www.instagram.com/p/DSQFp9MDAwh/",
+"https://www.instagram.com/p/DRU_sEujAHR/",
+"https://www.instagram.com/p/DQCEygfDKeQ/",
+"https://www.instagram.com/p/DPlv_rmDORr/",
+"https://www.instagram.com/p/DOOKQQSAhe1/"
+];
+
+/* أسماء مؤقتة إلى أن يتم تحديد أسماء المنتجات وأسعارها */
+
+const products=posts.map((post,i)=>({
+id:i+1,
+name:"حقيبة دايموند "+(i+1),
+price:0,
+cat:"مجموعة دايموند",
+post:post
+}));
+
+let cart=[];
+let cameraStream=null;
+let arSize=240,arX=0,arY=0;
+let dragging=false,startX=0,startY=0,originalX=0,originalY=0;
+
+const $=id=>document.getElementById(id);
+
+/* عرض المنشورات داخل المنتجات */
+
+function renderProducts(){
+
+const search=$("search").value.trim().toLowerCase();
+const category=$("category").value;
+
+const filtered=products.filter(p=>
+p.name.toLowerCase().includes(search)&&
+(category==="الكل"||p.cat===category)
+);
+
+$("productList").innerHTML=filtered.map(p=>`
+
+<article class="product">
+
+<div class="post">
+<blockquote class="instagram-media"
+data-instgrm-permalink="${p.post}"
+data-instgrm-version="14"
+style="background:#fff;border:0;margin:0 auto;width:100%">
+</blockquote>
+</div>
+
+<div class="info">
+
+<span class="category">${p.cat}</span>
+
+<h3>${p.name}</h3>
+
+<div class="price">
+${p.price===0?"السعر يحدد عند الطلب":p.price+" ريال"}
+</div>
+
+<button class="add" onclick="addToCart(${p.id})">
+إضافة إلى السلة 🛒
+</button>
+
+<button class="ar-btn" onclick="openAR(${p.id})">
+📷 تجربة افتراضية بالكاميرا
+</button>
+
+<a class="open-post" href="${p.post}" target="_blank">
+مشاهدة المنتج الأصلي في إنستغرام
+</a>
+
+</div>
+</article>
+
+`).join("");
+
+if(!filtered.length)
+$("productList").innerHTML="<p>لا توجد نتائج.</p>";
+
+if(window.instgrm?.Embeds){
+window.instgrm.Embeds.process();
+}
+}
+
+/* السلة */
+
+function addToCart(id){
+const p=products.find(x=>x.id===id);
+const found=cart.find(x=>x.id===id);
+
+if(found)found.qty++;
+else cart.push({...p,qty:1});
+
+renderCart();
+}
+
+function removeFromCart(id){
+cart=cart.filter(x=>x.id!==id);
+renderCart();
+}
+
+function renderCart(){
+
+if(!cart.length){
+$("cartItems").textContent="السلة فارغة حاليًا";
+$("total").textContent="الإجمالي: 0 ريال";
+return;
+}
+
+$("cartItems").innerHTML=cart.map(p=>`
+<div class="cart-item">
+<span>${p.name} × ${p.qty}</span>
+<span>${p.price===0?"السعر يحدد عند الطلب":p.price*p.qty+" ريال"}</span>
+<button onclick="removeFromCart(${p.id})">حذف</button>
+</div>
+`).join("");
+
+const subtotal=cart.reduce((s,p)=>s+p.price*p.qty,0);
+const shipping=subtotal>=300?0:15;
+
+$("total").textContent=
+subtotal===0?
+"يتم تحديد الأسعار عند التواصل":
+`المنتجات: ${subtotal} ريال | التوصيل: ${shipping} ريال | الإجمالي: ${subtotal+shipping} ريال`;
+}
+
+/* معاينة الكاميرا - شكل حقيبة افتراضي */
+
+const bagSVG=`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs>
+<linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#d6a7b8"/>
+<stop offset="100%" stop-color="#986c7e"/>
+</linearGradient>
+</defs>
+<ellipse cx="250" cy="420" rx="150" ry="25" fill="#000" opacity=".12"/>
+<path d="M155 180 Q155 100 250 100 Q345 100 345 180"
+fill="none" stroke="#b18b75" stroke-width="25" stroke-linecap="round"/>
+<path d="M120 180 L380 180 L350 390 Q250 420 150 390 Z"
+fill="url(#bag)" stroke="#78505d" stroke-width="8" stroke-linejoin="round"/>
+<path d="M150 200 L350 200" stroke="#e9c9d6" stroke-width="8"/>
+<rect x="225" y="240" width="50" height="40" rx="10" fill="#c3a16b"/>
+<text x="250" y="265" text-anchor="middle" font-size="20" fill="#fff">D</text>
+</svg>`;
+
+$("arProduct").src=
+"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(bagSVG);
+
+async function openAR(id){
+
+$("arModal").classList.add("active");
+$("cameraError").style.display="none";
+resetAR();
+
+$("arHint").textContent=
+"معاينة افتراضية وليست صورة الحقيبة الأصلية. اسحبيها للتحريك.";
+
+try{
+
+if(!navigator.mediaDevices?.getUserMedia)
+throw new Error("HTTPS مطلوب");
+
+if(cameraStream)
+cameraStream.getTracks().forEach(t=>t.stop());
+
+cameraStream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:{ideal:"environment"}},
+audio:false
+});
+
+$("camera").srcObject=cameraStream;
+
+}catch(e){
+$("cameraError").style.display="block";
+}
+
+}
+
+function closeAR(){
+
+$("arModal").classList.remove("active");
+
+if(cameraStream){
+cameraStream.getTracks().forEach(t=>t.stop());
+cameraStream=null;
+}
+
+$("camera").srcObject=null;
+}
+
+function changeSize(factor){
+
+arSize=Math.max(80,Math.min(600,arSize*factor));
+
+$("arProduct").style.width=arSize+"px";
+$("arProduct").style.height=arSize+"px";
+}
+
+function resetAR(){
+
+arSize=240;
+arX=0;
+arY=0;
+
+const image=$("arProduct");
+
+image.style.width=arSize+"px";
+image.style.height=arSize+"px";
+image.style.left="50%";
+image.style.top="50%";
+image.style.transform="translate(-50%,-50%)";
+}
+
+/* تحريك المعاينة */
+
+const arImage=$("arProduct");
+
+arImage.addEventListener("pointerdown",e=>{
+dragging=true;
+startX=e.clientX;
+startY=e.clientY;
+originalX=arX;
+originalY=arY;
+arImage.setPointerCapture(e.pointerId);
+});
+
+arImage.addEventListener("pointermove",e=>{
+if(!dragging)return;
+
+arX=originalX+(e.clientX-startX);
+arY=originalY+(e.clientY-startY);
+
+arImage.style.left=`calc(50% + ${arX}px)`;
+arImage.style.top=`calc(50% + ${arY}px)`;
+});
+
+arImage.addEventListener("pointerup",()=>dragging=false);
+arImage.addEventListener("pointercancel",()=>dragging=false);
+
+/* الطلب */
+
+$("orderForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+if(!cart.length){
+alert("أضيفي منتجات إلى السلة أولًا");
+return;
+}
+
+const name=$("customerName").value;
+const phone=$("customerPhone").value;
+const address=$("customerAddress").value;
+const notes=$("customerNotes").value;
+
+const subtotal=cart.reduce((s,p)=>s+p.price*p.qty,0);
+const shipping=subtotal>=300?0:15;
+const total=subtotal+shipping;
+
+let message=
+"طلب جديد من دايموند بوتيك 💎\n"+
+"الاسم: "+name+"\n"+
+"الجوال: "+phone+"\n"+
+"العنوان: "+address+"\n"+
+"المنتجات:\n";
+
+cart.forEach(p=>{
+message+=
+"- "+p.name+" × "+p.qty+
+(p.price===0?" (السعر يحدد عند التواصل)":" = "+p.price*p.qty+" ريال")+"\n";
+});
+
+message+=
+"قيمة المنتجات: "+subtotal+" ريال\n"+
+"التوصيل: "+shipping+" ريال\n"+
+"الإجمالي: "+total+" ريال\n"+
+"ملاحظات: "+notes;
+
+const url=
+"https://wa.me/966508271483?text="+
+encodeURIComponent(message);
+
+window.open(url,"_blank");
+});
+
+/* تشغيل الصفحة */
+
+$("search").addEventListener("input",renderProducts);
+$("category").addEventListener("change",renderProducts);
+$("closeButton").addEventListener("click",closeAR);
+$("zoomIn").addEventListener("click",()=>changeSize(1.15));
+$("zoomOut").addEventListener("click",()=>changeSize(.87));
+$("resetButton").addEventListener("click",resetAR);
+
+window.addToCart=addToCart;
+window.removeFromCart=removeFromCart;
+window.openAR=openAR;
+
+renderProducts();
+renderCart();
+
+</script>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
